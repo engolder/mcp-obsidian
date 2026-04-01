@@ -235,7 +235,7 @@ class PatchContentToolHandler(ToolHandler):
    def get_tool_description(self):
        return Tool(
            name=self.name,
-           description="Insert content into an existing note relative to a heading, block reference, or frontmatter field.",
+           description="Insert content into an existing note relative to a heading, block reference, or frontmatter field. Use JSON content when target_type is frontmatter.",
            inputSchema={
                "type": "object",
                "properties": {
@@ -260,7 +260,7 @@ class PatchContentToolHandler(ToolHandler):
                    },
                    "content": {
                        "type": "string",
-                       "description": "Content to insert"
+                       "description": "Content to insert. For target_type=frontmatter, pass JSON text such as {\"tags\":[\"foo\"]}."
                    }
                },
                "required": ["filepath", "operation", "target_type", "target", "content"]

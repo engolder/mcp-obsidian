@@ -131,13 +131,17 @@ class Obsidian():
     
     def patch_content(self, filepath: str, operation: str, target_type: str, target: str, content: str) -> Any:
         url = f"{self.get_base_url()}/vault/{filepath}"
-        
+
+        content_type = 'application/json' if target_type == 'frontmatter' else 'text/markdown'
         headers = self._get_headers() | {
-            'Content-Type': 'text/markdown',
+            'Content-Type': content_type,
             'Operation': operation,
             'Target-Type': target_type,
             'Target': urllib.parse.quote(target)
         }
+
+        if target_type == 'frontmatter':
+            headers['Create-Target-If-Missing'] = 'true'
         
         def call_fn():
             response = requests.patch(url, headers=headers, data=content, verify=self.verify_ssl, timeout=self.timeout)
